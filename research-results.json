@@ -1,0 +1,87 @@
+{
+  "source": "https://zenodo.org/records/13906981",
+  "source_rows": 4940796,
+  "source_missing_distance": 43906,
+  "sample_rows": 300000,
+  "eligible_routes": 293230,
+  "training_sample": 30000,
+  "validation_routes": 9340,
+  "test_routes": 16110,
+  "test_benchmark_km": 17459725.429,
+  "models": [
+    {
+      "method": "Haversine",
+      "mape_pct": 17.33469973010747,
+      "aggregate_bias_pct": -16.148330510069954,
+      "p95_ape_pct": 27.110240877385333
+    },
+    {
+      "method": "Fixed 1.2x",
+      "mape_pct": 4.995073307896599,
+      "aggregate_bias_pct": 0.622003387916048,
+      "p95_ape_pct": 12.792851859061146
+    },
+    {
+      "method": "Distance bands",
+      "mape_pct": 5.150434660733711,
+      "aggregate_bias_pct": 2.4824137566777704,
+      "p95_ape_pct": 12.705775324390926
+    },
+    {
+      "method": "Statistical model",
+      "mape_pct": 4.240103152774295,
+      "aggregate_bias_pct": 0.6509321293408421,
+      "p95_ape_pct": 11.113093141655476
+    }
+  ],
+  "frontier": [
+    {
+      "routed": 0,
+      "avoided": 16110,
+      "mape_pct": 4.240103152774295,
+      "aggregate_bias_pct": 0.6509321293408421
+    },
+    {
+      "routed": 805,
+      "avoided": 15305,
+      "mape_pct": 4.090727110244704,
+      "aggregate_bias_pct": 0.5464466396395196
+    },
+    {
+      "routed": 1611,
+      "avoided": 14499,
+      "mape_pct": 3.93928888465321,
+      "aggregate_bias_pct": 0.5391866791036648
+    },
+    {
+      "routed": 3222,
+      "avoided": 12888,
+      "mape_pct": 3.6372795386821757,
+      "aggregate_bias_pct": 0.45790346820104855
+    },
+    {
+      "routed": 4833,
+      "avoided": 11277,
+      "mape_pct": 3.3237694815661363,
+      "aggregate_bias_pct": 0.3603316004875179
+    },
+    {
+      "routed": 8055,
+      "avoided": 8055,
+      "mape_pct": 2.605467848101043,
+      "aggregate_bias_pct": 0.18691626810232176
+    },
+    {
+      "routed": 16110,
+      "avoided": 0,
+      "mape_pct": 0,
+      "aggregate_bias_pct": 0
+    }
+  ],
+  "limitations": [
+    "Exploratory benchmark; standard Parquet reader verification pending",
+    "County centroids, not ZIP-level truck routes",
+    "Equal route weighting; no verified GLEC factors applied",
+    "Selective routing substitutes known benchmark distances, not live API calls"
+  ]
+}
